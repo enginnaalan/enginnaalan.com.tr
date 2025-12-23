@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hakkımda - Engin Alan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,400,0,0" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-wrapper">
+        <div class="bg-grid"></div>
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <canvas id="particleCanvas"></canvas>
+    </div>
+
+    <!-- CHAT BOT -->
+    <button class="chatbot-toggler">
+        <span class="material-symbols-outlined">mode_comment</span>
+        <span class="material-symbols-outlined">close</span>
+    </button>
+    <div class="chatbot">
+        <header>
+            <h2>Asistan Engin</h2>
+            <span class="close-btn material-symbols-outlined">close</span>
+        </header>
+        <ul class="chatbox">
+            <li class="chat incoming">
+                <span class="material-symbols-outlined">smart_toy</span>
+                <p>Merhaba! Ben Engin'in sanal asistanıyım. Sana nasıl yardımcı olabilirim? 👋</p>
+            </li>
+        </ul>
+        <div class="chat-input">
+            <textarea placeholder="Bir mesaj yazın..." spellcheck="false" required></textarea>
+            <span id="send-btn" class="material-symbols-outlined">send</span>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <div class="nav-brand">Engin Alan</div>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html" class="nav-link" data-tr="Anasayfa" data-en="Home">Anasayfa</a>
+                <a href="hakkimda.html" class="nav-link active" data-tr="Hakkımda" data-en="About">Hakkımda</a>
+                <a href="hobiler.html" class="nav-link" data-tr="Hobiler" data-en="Hobbies">Hobiler</a>
+                <a href="iletisim.html" class="nav-link" data-tr="İletişim" data-en="Contact">İletişim</a>
+                <button id="langBtn" class="lang-btn" onclick="toggleLanguage()">EN</button>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hakkimda" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-tr="Hakkımda" data-en="About Me">Hakkımda</h2>
+            </div>
+            
+            <div class="profile-container">
+                <div class="profile-card-large">
+                    <div class="profile-pic-side">
+                        <img src="image.jpg" alt="Engin Alan">
+                    </div>
+                    <div class="profile-content-side">
+                        <h3 class="profile-header-name">Engin Alan</h3>
+                        <span class="profile-role-badge" data-tr="Öğrenci & Teknoloji Tutkunu" data-en="Student & Tech Enthusiast">Öğrenci & Teknoloji Tutkunu</span>
+                        <p class="profile-bio-text" data-tr="Merhaba, ben Engin. Teknolojiye olan ilgim çocukluk yıllarıma dayanıyor. Şu anda İnternet ve Ağ Teknolojileri alanında akademik eğitimimi sürdürürken, kendimi web teknolojileri ve siber güvenlik konularında geliştirmeye devam ediyorum. Disiplinli, öğrenmeye açık ve ekip çalışmasına yatkın biriyim." data-en="Hello, I'm Engin. My interest in technology dates back to my childhood. Currently, while continuing my academic education in Internet and Network Technologies, I continue to improve myself in web technologies and cybersecurity. I am disciplined, open to learning, and prone to teamwork.">
+                            Merhaba, ben Engin. Teknolojiye olan ilgim çocukluk yıllarıma dayanıyor. Şu anda İnternet ve Ağ Teknolojileri alanında akademik eğitimimi sürdürürken, kendimi web teknolojileri ve siber güvenlik konularında geliştirmeye devam ediyorum. Disiplinli, öğrenmeye açık ve ekip çalışmasına yatkın biriyim.
+                        </p>
+                        <div class="info-badges-grid">
+                            <div class="info-badge">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                <span>Sinop</span>
+                            </div>
+                            <div class="info-badge">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                <span>08.02.2004</span>
+                            </div>
+                            <div class="info-badge">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"/></svg>
+                                <span data-tr="İnternet ve Ağ Tek." data-en="Internet & Network Tech.">İnternet ve Ağ Tek.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="timeline-full-width">
+                    <h3 class="timeline-header">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10v6M12 15l-3-3m0 0l3-3m-3 3h12m-6-9v18"/></svg>
+                        <span data-tr="Eğitim Geçmişi" data-en="Education History">Eğitim Geçmişi</span>
+                    </h3>
+                    <div class="timeline-horizontal">
+                        <div class="t-item">
+                            <span class="timeline-date" data-tr="2022 - Günümüz" data-en="2022 - Present">2022 - Günümüz</span>
+                            <h4 class="timeline-title" data-tr="Önlisans" data-en="Associate Degree">Önlisans</h4>
+                            <h5 class="timeline-subtitle">Sinop Üniversitesi - Ayancık MYO</h5>
+                            <p class="timeline-desc" data-tr="İnternet ve Ağ Teknolojileri Bölümü" data-en="Internet and Network Technologies Department">İnternet ve Ağ Teknolojileri Bölümü</p>
+                        </div>
+                        <div class="t-item">
+                            <span class="timeline-date" data-tr="2018 - 2022" data-en="2018 - 2022">2018 - 2022</span>
+                            <h4 class="timeline-title" data-tr="Lise" data-en="High School">Lise</h4>
+                            <h5 class="timeline-subtitle">Abbas Sıdıka Çalık Anadolu Lisesi</h5>
+                            <p class="timeline-desc" data-tr="Fen ve Teknoloji Alanı" data-en="Science and Technology Field">Fen ve Teknoloji Alanı</p>
+                        </div>
+                    </div>
+                 </div>
+
+                <div>
+                    <h3 class="timeline-header" style="justify-content: center;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        <span data-tr="Profesyonel Deneyimler" data-en="Professional Experience">Profesyonel Deneyimler</span>
+                    </h3>
+                    <div class="skills-grid">
+                        <div class="skill-card">
+                            <div class="skill-header">
+                                <div class="skill-icon-box">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                </div>
+                                <h3 class="skill-title" data-tr="Denetmen" data-en="Supervisor">Denetmen</h3>
+                            </div>
+                            <p class="skill-description" data-tr="Ekip yönetimi, performans takibi, kalite kontrol, süreç iyileştirme ve liderlik." data-en="Team management, performance tracking, quality control, process improvement, and leadership.">Ekip yönetimi, performans takibi, kalite kontrol, süreç iyileştirme ve liderlik.</p>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-header">
+                                <div class="skill-icon-box">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                </div>
+                                <h3 class="skill-title" data-tr="Satış Temsilcisi" data-en="Sales Representative">Satış Temsilcisi</h3>
+                            </div>
+                            <p class="skill-description" data-tr="Müşteri ilişkileri yönetimi, ikna kabiliyeti, pazarlama stratejileri ve hedef odaklı çalışma." data-en="Customer relationship management, persuasion skills, marketing strategies, and goal-oriented work.">Müşteri ilişkileri yönetimi, ikna kabiliyeti, pazarlama stratejileri ve hedef odaklı çalışma.</p>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-header">
+                                <div class="skill-icon-box">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                                </div>
+                                <h3 class="skill-title" data-tr="Merchandiser" data-en="Merchandiser">Merchandiser</h3>
+                            </div>
+                            <p class="skill-description" data-tr="Görsel düzenleme, ürün yerleşimi, stok takibi, reyon yönetimi ve marka görünürlüğü." data-en="Visual arrangement, product placement, inventory tracking, shelf management, and brand visibility.">Görsel düzenleme, ürün yerleşimi, stok takibi, reyon yönetimi ve marka görünürlüğü.</p>
+                        </div>
+                        <div class="skill-card">
+                            <div class="skill-header">
+                                <div class="skill-icon-box">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
+                                </div>
+                                <h3 class="skill-title" data-tr="Garsonluk" data-en="Waiter">Garsonluk</h3>
+                            </div>
+                            <p class="skill-description" data-tr="Hızlı ve etkili hizmet, stres yönetimi, takım çalışması ve müşteri memnuniyeti odaklılık." data-en="Fast and effective service, stress management, teamwork, and customer satisfaction focus.">Hızlı ve etkili hizmet, stres yönetimi, takım çalışması ve müşteri memnuniyeti odaklılık.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text" data-tr="© 2025 Engin. Tüm hakları saklıdır." data-en="© 2025 Engin. All rights reserved.">© 2025 Engin. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
